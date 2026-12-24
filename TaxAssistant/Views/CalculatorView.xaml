@@ -4,13 +4,19 @@
     <StackPanel Margin="24" MaxWidth="420" HorizontalAlignment="Left">
         <TextBlock Text="Калькулятор НДФЛ" FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
 
+        <TextBlock Text="Налогоплательщик"/>
+        <ComboBox ItemsSource="{Binding Taxpayers}" SelectedItem="{Binding SelectedTaxpayer}"
+                    DisplayMemberPath="Name" Margin="0,4,0,12"/>
+
         <TextBlock Text="Облагаемый доход за год, ₽"/>
         <TextBox Text="{Binding Income}" Margin="0,4,0,16"/>
 
         <Button Content="Рассчитать НДФЛ" Command="{Binding CalculateCommand}"
                   Padding="12,8" HorizontalAlignment="Left"/>
 
-        <TextBlock Margin="0,20,0,0" FontSize="16">
+        <TextBlock Margin="0,16,0,0"
+                     Text="{Binding SelectedTaxpayer.Name, StringFormat='Налогоплательщик: {0}'}"/>
+        <TextBlock Margin="0,8,0,0" FontSize="16">
               <Run Text="НДФЛ: "/>
               <Run Text="{Binding Ndfl}" FontWeight="Bold"/>
               <Run Text=" ₽"/>
