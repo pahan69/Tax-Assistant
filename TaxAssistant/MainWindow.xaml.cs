@@ -1,44 +1,38 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using TaxAssistant.ViewModels;
 using TaxAssistant.Views;
 
-namespace TaxAssistant
-{
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
-    {
-        public MainWindow()
-        {
-            InitializeComponent();
-        }
-        // "Задолженности"
-        private void Debts_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Content = new DebtView
-            {
-                DataContext = App.Services.GetRequiredService<DebtViewModel>()
-            };
-        }
+namespace TaxAssistant;
 
-        // "Декларатор"
-        private void Declaration_Click(object sender, RoutedEventArgs e)
+public partial class MainWindow : Window
+{
+    public MainWindow()
+    {
+        InitializeComponent();
+    }
+
+    private void Taxpayers_Click(object sender, RoutedEventArgs e)
+    {
+        MainContent.Content = new TaxpayerView
         {
-            MainContent.Content = new DeclarationView
-            {
-                DataContext = App.Services.GetRequiredService<DeclarationViewModel>()
-            };
-        }
+            DataContext = App.Services.GetRequiredService<TaxpayerViewModel>()
+        };
+    }
+
+    private void Debts_Click(object sender, RoutedEventArgs e)
+    {
+        MainContent.Content = new DebtView
+        {
+            DataContext = App.Services.GetRequiredService<DebtViewModel>()
+        };
+    }
+
+    private void Declaration_Click(object sender, RoutedEventArgs e)
+    {
+        MainContent.Content = new DeclarationView
+        {
+            DataContext = App.Services.GetRequiredService<DeclarationViewModel>()
+        };
     }
 }
