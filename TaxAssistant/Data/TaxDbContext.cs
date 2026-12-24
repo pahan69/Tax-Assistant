@@ -15,5 +15,7 @@ namespace TaxAssistant.Data
         }
         //Таблица налогоплательщиков
         public DbSet<Taxpayer> Taxpayer => Set<Taxpayer>();
+        //Таблица задолженностей (Модуль М3)
+        public DbSet<TaxDebt> Debts => Set<TaxDebt>();
     }
 }
