@@ -1,42 +1,49 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using System.Data.OleDb;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
+using EntityFrameworkCore.Jet;
+using TaxAssistant.Data;
 using TaxAssistant.Services;
 using TaxAssistant.Services.Abstractions;
 using TaxAssistant.ViewModels;
 
-namespace TaxAssistant
+namespace TaxAssistant;
+
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
+    public static ServiceProvider Services { get; private set; } = null!;
+
+    protected override void OnStartup(StartupEventArgs e)
     {
-        public static ServiceProvider Services { get; private set; } = null!;
+        var services = new ServiceCollection();
 
-        protected override void OnStartup(StartupEventArgs e)
-        {
-            var services = new ServiceCollection();
+        // --- Подключение к базе Access (модуль M1) ---
+        string dbPath = @"C:\Project777\ДляКурсовой\Database2-Финалочка.accdb";
+        string connStr = $@"Provider=Microsoft.ACE.OLEDB.16.0;Data Source={dbPath};";
+        services.AddDbContextFactory<TaxDbContext>(options =>
+            options.UseJet(connStr, OleDbFactory.Instance));
 
-            // --- Модуль M3 (Задолженности) ---
-            services.AddSingleton<IDebtService, DebtService>();
-            services.AddTransient<DebtViewModel>();
+        // --- Модуль M1 (Учёт налогоплательщиков) ---
+        services.AddTransient<ITaxpayerService, TaxpayerService>();
+        services.AddTransient<TaxpayerViewModel>();
 
-            // --- Модуль M4 (Декларатор) ---
-            services.AddSingleton<IDeclarationService, DeclarationService>();
-            services.AddTransient<DeclarationViewModel>();
+        // --- Модуль M3 (Задолженности) ---
+        services.AddSingleton<IDebtService, DebtService>();
+        services.AddTransient<DebtViewModel>();
 
-            // Главное окно
-            services.AddSingleton<MainWindow>();
+        // --- Модуль M4 (Декларатор) ---
+        services.AddSingleton<IDeclarationService, DeclarationService>();
+        services.AddTransient<DeclarationViewModel>();
 
-            Services = services.BuildServiceProvider();
+        // Главное окно
+        services.AddSingleton<MainWindow>();
 
-            var main = Services.GetRequiredService<MainWindow>();
-            main.Show();
+        Services = services.BuildServiceProvider();
 
-            base.OnStartup(e);
-        }
+        var main = Services.GetRequiredService<MainWindow>();
+        main.Show();
+
+        base.OnStartup(e);
     }
-
 }
