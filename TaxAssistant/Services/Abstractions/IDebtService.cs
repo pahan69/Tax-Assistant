@@ -7,8 +7,8 @@ namespace TaxAssistant.Services.Abstractions
     //Контракт М3 (Задолженности): долги, пени, штрафы
     public interface IDebtService
     {
-        //Расчитать пени: сумма долга x ставка x число дней просрочки
-        // черновик
-        decimal CalculatePenalty(decimal debtAmount, int overdueDays);
+        //Расчитать пени за просрочку
+        // Формула (как в Налоговом кодексе для ФизЛица)
+        decimal CalculatePenalty(decimal debtAmount, int overdueDays, decimal keyRatePercent);
     }
 }
