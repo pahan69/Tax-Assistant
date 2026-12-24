@@ -19,5 +19,6 @@ namespace TaxAssistant.Data
         public DbSet<TaxDebt> Debts => Set<TaxDebt>();
         // Таблица деклараций (модуль M4)
         public DbSet<Declaration> Declarations => Set<Declaration>();
+        public DbSet<Charge> Charges => Set<Charge>();   // начисления (M6)
     }
 }

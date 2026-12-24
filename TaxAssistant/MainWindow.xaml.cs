@@ -43,4 +43,12 @@ public partial class MainWindow : Window
             DataContext = App.Services.GetRequiredService<DeclarationViewModel>()
         };
     }
+
+    private void Report_Click(object sender, RoutedEventArgs e)
+    {
+        MainContent.Content = new ReportView
+        {
+            DataContext = App.Services.GetRequiredService<ReportViewModel>()
+        };
+    }
 }
