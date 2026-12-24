@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaxAssistant.Tests/TaxAssistant.Tests.csproj" />
+  <Project Path="TaxAssistant/TaxAssistant.csproj" />
+</Solution>

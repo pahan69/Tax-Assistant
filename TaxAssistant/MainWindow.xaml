@@ -1,0 +1,31 @@
+﻿<Window x:Class="TaxAssistant.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaxAssistant"
+        mc:Ignorable="d"
+        Title="Налог-Помощник" Height="600" Width="1000">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <!-- Боковое меню (слева)-->
+        <StackPanel Grid.Column="0" Background="#1B2A4A">
+            <TextBlock Text="Налог-Помощник" Foreground="White"
+                       FontSize="18" FontWeight="Bold" Margin="16"/>
+            <Button Content="Учёт Налогоплательщиков" Margin="8,4" Padding="10,8"/>
+            <Button Content="Калькулятор НДФЛ" Margin="8,4" Padding="10,8"/>
+            <Button Content="Задолженности" Margin="8,4" Padding="10,8"/>
+            <Button Content="Декларатор" Margin="8,4" Padding="10,8"/>
+            <Button Content="Отчёты" Margin="8,4" Padding="10,8"/>
+        </StackPanel>
+        <!-- Область содержимого-->
+        <ContentControl Grid.Column="1" x:Name="MainContent">
+            <TextBlock Text="Выберите раздел в меню слева"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontSize="16" Foreground="Gray"/>
+        </ContentControl>
+    </Grid>
+</Window>
