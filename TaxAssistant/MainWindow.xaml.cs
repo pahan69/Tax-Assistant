@@ -8,6 +8,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Microsoft.Extensions.DependencyInjection;
+using TaxAssistant.ViewModels;
+using TaxAssistant.Views;
 
 namespace TaxAssistant
 {
@@ -19,6 +22,14 @@ namespace TaxAssistant
         public MainWindow()
         {
             InitializeComponent();
+        }
+        // Нажали "Задолженности" — показываем экран DebtView в правой области.
+        private void Debts_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Content = new DebtView
+            {
+                DataContext = App.Services.GetRequiredService<DebtViewModel>()
+            };
         }
     }
 }

@@ -15,8 +15,4 @@
     <PackageReference Include="System.Data.OleDb" Version="11.0.1" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Views\" />
-  </ItemGroup>
-
 </Project>
