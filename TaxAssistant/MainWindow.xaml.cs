@@ -20,6 +20,14 @@ public partial class MainWindow : Window
         };
     }
 
+    private void Calculator_Click(object sender, RoutedEventArgs e)
+    {
+        MainContent.Content = new CalculatorView
+        {
+            DataContext = App.Services.GetRequiredService<CalculatorViewModel>()
+        };
+    }
+
     private void Debts_Click(object sender, RoutedEventArgs e)
     {
         MainContent.Content = new DebtView
