@@ -28,6 +28,10 @@ public partial class App : Application
         services.AddTransient<ITaxpayerService, TaxpayerService>();
         services.AddTransient<TaxpayerViewModel>();
 
+        // --- Модуль M2 (Калькулятор НДФЛ) ---
+        services.AddSingleton<ITaxCalculatorService, TaxCalculatorService>();
+        services.AddTransient<CalculatorViewModel>();
+
         // --- Модуль M3 (Задолженности) ---
         services.AddSingleton<IDebtService, DebtService>();
         services.AddTransient<DebtViewModel>();
