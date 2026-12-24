@@ -23,12 +23,21 @@ namespace TaxAssistant
         {
             InitializeComponent();
         }
-        // Нажали "Задолженности" — показываем экран DebtView в правой области.
+        // "Задолженности"
         private void Debts_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Content = new DebtView
             {
                 DataContext = App.Services.GetRequiredService<DebtViewModel>()
+            };
+        }
+
+        // "Декларатор"
+        private void Declaration_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Content = new DeclarationView
+            {
+                DataContext = App.Services.GetRequiredService<DeclarationViewModel>()
             };
         }
     }

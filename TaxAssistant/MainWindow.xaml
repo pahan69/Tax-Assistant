@@ -18,7 +18,7 @@
             <Button Content="Учёт Налогоплательщиков" Margin="8,4" Padding="10,8"/>
             <Button Content="Калькулятор НДФЛ" Margin="8,4" Padding="10,8"/>
             <Button Content="Задолженности" Margin="8,4" Padding="10,8" Click="Debts_Click"/>
-            <Button Content="Декларатор" Margin="8,4" Padding="10,8"/>
+            <Button Content="Декларатор" Margin="8,4" Padding="10,8" Click="Declaration_Click"/>
             <Button Content="Отчёты" Margin="8,4" Padding="10,8"/>
         </StackPanel>
         <!-- Область содержимого-->
