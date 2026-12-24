@@ -16,6 +16,16 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Ловим ЛЮБЫЕ необработанные ошибки интерфейса и показываем их текст.
+        DispatcherUnhandledException += (s, args) =>
+        {
+            System.Windows.MessageBox.Show(
+                args.Exception.InnerException?.Message ??
+args.Exception.Message,
+                "Необработанная ошибка");
+            args.Handled = true;   // не даём программе закрыться
+        };
+
         var services = new ServiceCollection();
 
         // --- Подключение к базе Access (модуль M1) ---
@@ -39,6 +49,10 @@ public partial class App : Application
         // --- Модуль M4 (Декларатор) ---
         services.AddSingleton<IDeclarationService, DeclarationService>();
         services.AddTransient<DeclarationViewModel>();
+
+        // --- Модуль M6 (Отчёты) ---
+        services.AddTransient<IReportService, ReportService>();
+        services.AddTransient<ReportViewModel>();
 
         // Главное окно
         services.AddSingleton<MainWindow>();

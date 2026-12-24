@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using TaxAssistant.Models;
 
-namespace TaxAssistant.Services.Abstractions
+namespace TaxAssistant.Services.Abstractions;
+
+// Контракт модуля M6 (Отчёты).
+public interface IReportService
 {
-    //Контракт модуля М6 (Отчёты): сводные отчёты
-    public interface IReportService
-    {
-        //Сводный отчёт по всем налогоплательщикам
-        string BuildSummaryReport();
-    }
+    // Сводный отчёт по одному налогоплательщику (по его ID).
+    TaxpayerReport GetTaxpayerReport(int taxpayerId);
 }
