@@ -2,6 +2,9 @@
 using System.Data;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using TaxAssistant.Services;
+using TaxAssistant.Services.Abstractions;
+using TaxAssistant.ViewModels;
 namespace TaxAssistant
 {
     /// <summary>
@@ -14,14 +17,19 @@ namespace TaxAssistant
         protected override void OnStartup(StartupEventArgs e)
         {
             var services = new ServiceCollection();
-            //Тут у нас регистрируется главное окно
-            //Каждый модуль позже добавит свои сервисы и view-модели:
-            //service.AddSingleton<IDebtService, DebtService>(); (это будет в М3)
+
+            // --- Модуль M3 (Задолженности) ---
+            services.AddSingleton<IDebtService, DebtService>();
+            services.AddTransient<DebtViewModel>();
+
+            // Главное окно
             services.AddSingleton<MainWindow>();
+
             Services = services.BuildServiceProvider();
-            //Просим у "фабрики" готовое окно и показываем его
+
             var main = Services.GetRequiredService<MainWindow>();
             main.Show();
+
             base.OnStartup(e);
         }
     }
