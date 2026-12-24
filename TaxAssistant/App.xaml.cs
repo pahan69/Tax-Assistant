@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using TaxAssistant.Services;
 using TaxAssistant.Services.Abstractions;
 using TaxAssistant.ViewModels;
+
 namespace TaxAssistant
 {
     /// <summary>
@@ -12,8 +13,8 @@ namespace TaxAssistant
     /// </summary>
     public partial class App : Application
     {
-        //Фабрика объектов. К ней будут обращаться окна и экраны
         public static ServiceProvider Services { get; private set; } = null!;
+
         protected override void OnStartup(StartupEventArgs e)
         {
             var services = new ServiceCollection();
@@ -21,6 +22,10 @@ namespace TaxAssistant
             // --- Модуль M3 (Задолженности) ---
             services.AddSingleton<IDebtService, DebtService>();
             services.AddTransient<DebtViewModel>();
+
+            // --- Модуль M4 (Декларатор) ---
+            services.AddSingleton<IDeclarationService, DeclarationService>();
+            services.AddTransient<DeclarationViewModel>();
 
             // Главное окно
             services.AddSingleton<MainWindow>();
