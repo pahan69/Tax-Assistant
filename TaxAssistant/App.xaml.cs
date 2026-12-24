@@ -7,6 +7,8 @@ using TaxAssistant.Data;
 using TaxAssistant.Services;
 using TaxAssistant.Services.Abstractions;
 using TaxAssistant.ViewModels;
+using System.IO;
+using System.Text.Json;
 
 namespace TaxAssistant;
 
@@ -29,7 +31,21 @@ args.Exception.Message,
         var services = new ServiceCollection();
 
         // --- Подключение к базе Access (модуль M1) ---
-        string dbPath = @"C:\Project777\ДляКурсовой\Database2-Финалочка.accdb";
+        // Путь к базе читаем из appsettings.json (он лежит рядом с программой).
+        string dbPath = "";
+        try
+        {
+            string settingsPath = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+            string json = File.ReadAllText(settingsPath);
+            using JsonDocument doc = JsonDocument.Parse(json);
+            dbPath = doc.RootElement.GetProperty("DatabasePath").GetString() ?? "";
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Не удалось прочитать appsettings.json:\n" + ex.Message,
+                            "Ошибка настроек");
+        }
+
         string connStr = $@"Provider=Microsoft.ACE.OLEDB.16.0;Data Source={dbPath};";
         services.AddDbContextFactory<TaxDbContext>(options =>
             options.UseJet(connStr, OleDbFactory.Instance));
